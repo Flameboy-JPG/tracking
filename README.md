@@ -1,17 +1,14 @@
-# Cane Tracking
+# Flame Cane Store
 
-Track, talk, text, add and listen — companion website placeholder build.
+Amazon-style, flame-themed sales website for smart canes.
 
-- Make an account with username + password (saved on device for now)
-- Add a device by barcode scan or serial number
-- Test serial for now: `Owner=Test`
-- Name the device, then open its homepage
-- Sidebar with device name + add button
-- Top bar: Track, Talk, Text, Add, Listen
-- Track: Google Map, live location pin, last-updated time, refresh every 5 seconds, music live controls, notifications
-- Talk: contacts, call from the cane wirelessly (dialing placeholder until built)
-- Text: WhatsApp-style chats
-- Add: song, contact, SOS number, saved navigation place with live address suggestions
-- Listen: Flame-style music rows and player, playing in the cane with browser preview
+- 300 different themed canes with cool names
+- No-SIM models about $50, SIM models about $60, Advanced about $70
+- Search, category/price/rating/feature filters, sorting
+- Product pages: ratings, reviews, Q&A, specs, full description essay,
+  delivery, stock, quantity, coupon, gift options, Add to Cart, Buy Now
+- Edit any cane's colors on its product page
+- Build Your Own Cane: colors, material, length, features, live price, add to cart
+- Cart, quantities, save for later, checkout, place order
 
-No backend yet — placeholders only.
+Placeholder store — no real payments or backend yet.
