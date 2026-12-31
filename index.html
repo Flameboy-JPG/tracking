@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cane Tracking</title><meta name="description" content="Cane Tracking — track, talk, text, add and listen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e82632'/%3E%3Cpath d='M62 18a14 14 0 1 0 14 14' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M62 32v42a8 8 0 0 0 16 0' fill='none' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='34' cy='72' r='7' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1"></head>
+<body>
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="logo-row"><div class="logo">⌒</div><div><h1>Cane Tracking</h1><p>Track · Talk · Text · Add · Listen</p></div></div>
+    <h2 id="authTitle">Make an account</h2>
+    <label>Username<input id="authUser" autocomplete="username" placeholder="Username"></label>
+    <label>Password<input id="authPass" type="password" autocomplete="current-password" placeholder="Password"></label>
+    <p class="error" id="authError"></p>
+    <button class="btn red big" id="authBtn">Make account</button>
+    <button class="link-btn" id="authSwitch">Already have an account? Log in</button>
+    <p class="muted small">Placeholder build — account is saved on this device only for now.</p>
+  </div>
+</div>
+
+<div id="addDeviceView" class="auth-wrap" hidden>
+  <div class="auth-card wide">
+    <div class="logo-row"><div class="logo">⌒</div><div><h1>Cane Tracking</h1><p>Add your device</p></div></div>
+    <div id="serialStep">
+      <h2>Add a device</h2>
+      <button class="btn ghost big" id="scanBtn">📷 Scan barcode</button>
+      <div class="or">or enter serial number</div>
+      <label>Serial number<input id="serialInput" placeholder="Serial number"></label>
+      <p class="error" id="serialError"></p>
+      <button class="btn red big" id="serialBtn">Continue</button>
+    </div>
+    <div id="nameStep" hidden>
+      <h2>Name this device</h2>
+      <label>Device name<input id="deviceNameInput" placeholder="Example: Dad's Cane"></label>
+      <button class="btn red big" id="nameDeviceBtn">Open device homepage</button>
+    </div>
+    <button class="link-btn" id="logout1">Log out</button>
+  </div>
+</div>
+
+<div id="appView" class="app" hidden>
+  <aside class="sidebar">
+    <div class="logo-row small-logo"><div class="logo">⌒</div><div><strong>Cane Tracking</strong><span id="sideUser"></span></div></div>
+    <p class="side-label">My devices</p>
+    <div id="deviceList"></div>
+    <button class="add-device" id="addDeviceBtn">＋ Add device</button>
+    <div class="side-bottom">
+      <div class="battery">🔋 <span id="batteryText">Battery 86%</span><div class="bar"><i id="batteryBar"></i></div></div>
+      <button class="link-btn left" id="logout2">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h2 id="deviceTitle">Device</h2><p id="deviceSub">● Online · placeholder connection</p></div>
+      <nav class="tabs">
+        <button data-tab="track" class="active">📍 Track</button>
+        <button data-tab="talk">📞 Talk</button>
+        <button data-tab="text">💬 Text</button>
+        <button data-tab="add">＋ Add</button>
+        <button data-tab="listen">🎵 Listen</button>
+      </nav>
+    </header>
+
+    <section id="tab-track" class="tab active">
+      <div class="map-card">
+        <iframe id="mapFrame" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-pin"><strong id="pinName">Device</strong><span id="pinUpdated">Last updated just now</span></div>
+        <div class="map-live">● LIVE · updates every 5 seconds</div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel-head"><h3>🎵 Music live controls</h3><button class="mini" id="shuffleSongs">Shuffle</button></div>
+          <div id="trackSongs"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>🔔 Notifications</h3><button class="mini" id="clearNotifs">Clear</button></div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-talk" class="tab">
+      <div class="panel">
+        <h3>📞 Call them</h3>
+        <p class="muted">Choose a contact. The cane calls that number wirelessly. For now it only says dialing — real calls start when the cane is built.</p>
+        <div id="callContacts" class="contact-list"></div>
+      </div>
+      <div class="call-screen" id="callScreen" hidden>
+        <div class="avatar big-avatar" id="callAvatar">?</div>
+        <h3 id="callName">Contact</h3><p id="callStatus">Dialing from cane…</p>
+        <button class="btn red" id="endCall">End call</button>
+      </div>
+    </section>
+
+    <section id="tab-text" class="tab">
+      <div class="chat-shell">
+        <div class="chat-list" id="chatList"></div>
+        <div class="chat-main">
+          <div class="chat-head"><div class="avatar" id="chatAvatar">?</div><div><strong id="chatName">Contact</strong><span id="chatSub">online</span></div><span class="chat-icons">📹 📞 ⋮</span></div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="chat-input"><button>😊</button><button>📎</button><input id="chatInput" placeholder="Message"><button>🎤</button><button class="send" id="chatSend">➤</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-add" class="tab">
+      <div class="grid2">
+        <form class="panel form" id="addSongForm"><h3>🎵 Add a song</h3>
+          <label>Song name<input name="title" required placeholder="Song name"></label>
+          <label>Artist<input name="artist" placeholder="Artist"></label>
+          <button class="btn red">Add song to cane</button></form>
+        <form class="panel form" id="addContactForm"><h3>👤 Add a contact</h3>
+          <label>Name<input name="name" required placeholder="Contact name"></label>
+          <label>Phone number<input name="phone" required placeholder="Phone number"></label>
+          <button class="btn red">Add contact</button></form>
+        <form class="panel form" id="addSosForm"><h3>🆘 Add SOS number</h3>
+          <label>SOS name<input name="name" required placeholder="Example: Mom"></label>
+          <label>SOS phone number<input name="phone" required placeholder="Phone number"></label>
+          <button class="btn red">Save SOS number</button><div id="sosList"></div></form>
+        <div class="panel form"><h3>📍 Add location to navigate to</h3>
+          <label>Address — type once, then select the exact place
+            <input id="placeSearch" placeholder="Start typing an address…" autocomplete="off"></label>
+          <div id="placeResults" class="place-results"></div>
+          <div id="placeChosen" hidden>
+            <p class="chosen" id="chosenAddress"></p>
+            <label>Name this place<input id="placeName" placeholder="Example: Home, School"></label>
+            <button class="btn red" id="savePlace">Finalize saved place</button>
+          </div>
+          <div id="placeList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-listen" class="tab">
+      <div class="music-banner">🎵 Music is playing <strong>in the cane</strong>. You can also play it in this browser right now if you want — press play on any song.</div>
+      <div class="music-search"><input id="musicSearch" placeholder="Search songs, artists, albums…"><button class="btn red" id="musicSearchBtn">Search</button></div>
+      <div id="musicRows"></div>
+    </section>
+  </main>
+</div>
+
+<div class="player" id="player" hidden>
+  <img id="playerArt" alt=""><div class="player-meta"><strong id="playerTitle">Nothing playing</strong><span id="playerArtist"></span><span class="playing-in">Playing in the cane · browser preview on</span></div>
+  <button id="prevBtn">⏮</button><button class="play-main" id="playBtn">▶</button><button id="nextBtn">⏭</button>
+  <input type="range" id="seek" value="0" min="0" max="30"><span id="timeText">0:00 / 0:30</span>
+  <audio id="audio"></audio>
+</div>
+
+<div class="modal" id="scanModal" hidden><div class="modal-card">
+  <h3>Scan barcode</h3><video id="scanVideo" playsinline></video>
+  <p class="muted" id="scanStatus">Point camera at the barcode…</p>
+  <button class="btn ghost" id="closeScan">Cancel</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=1"></script>
+</body></html>
